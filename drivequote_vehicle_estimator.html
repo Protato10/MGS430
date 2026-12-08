@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DriveQuote | Vehicle Price Estimator</title>
+<style>
+:root{--navy:#14243a;--blue:#2563eb;--pale:#eef4ff;--ink:#172334;--muted:#65758b;--line:#dce4ee;--bg:#f4f7fb;--green:#13845b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,Segoe UI,Arial,sans-serif}
+header{background:var(--navy);color:white;padding:22px max(24px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:800;font-size:21px;letter-spacing:.2px}.brand span{color:#79a7ff}.tag{font-size:12px;color:#c5d2e4}
+main{max-width:1120px;margin:32px auto;padding:0 22px}.intro{margin-bottom:22px}.intro h1{font-size:29px;margin:0 0 5px}.intro p{color:var(--muted);margin:0}
+.layout{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:start}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 8px 24px #1a31500a}
+h2{font-size:18px;margin:0 0 18px}.section{padding-bottom:20px;margin-bottom:20px;border-bottom:1px solid var(--line)}.section:last-child{border:0;padding:0;margin:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}label{font-size:13px;font-weight:700;color:#42536a}
+select,input{width:100%;border:1px solid #cbd6e3;border-radius:9px;padding:11px 12px;background:white;color:var(--ink);font:inherit;outline:none}
+select:focus,input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2563eb18}
+.hint{font-size:11px;color:var(--muted)}.checks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.check{border:1px solid var(--line);border-radius:10px;padding:11px;display:flex;gap:9px;align-items:flex-start;cursor:pointer}.check input{width:auto;margin-top:4px;accent-color:var(--blue)}.check strong{display:block;font-size:13px}.check small{color:var(--muted);font-size:11px}
+.summary{position:sticky;top:20px}.summary-head{background:var(--navy);color:white;margin:-24px -24px 20px;padding:22px 24px;border-radius:16px 16px 0 0}.summary-head p{color:#c8d5e8;margin:3px 0 0;font-size:13px}
+.total-label{font-size:12px;color:#c8d5e8;text-transform:uppercase;letter-spacing:.8px}.total{font-size:34px;font-weight:800;margin-top:3px}.monthly{background:var(--pale);border-radius:12px;padding:15px;margin-bottom:18px}.monthly .amount{font-size:29px;font-weight:800;color:var(--blue)}.monthly small{color:var(--muted)}
+.line{display:flex;justify-content:space-between;gap:12px;padding:8px 0;font-size:13px}.line span:first-child{color:var(--muted)}.line.total-line{border-top:1px solid var(--line);margin-top:7px;padding-top:13px;font-weight:800;font-size:15px}.subhead{font-size:13px;font-weight:800;margin:18px 0 5px}
+.finance{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.finance .field input{padding:9px}
+.note{font-size:11px;color:var(--muted);margin-top:16px;line-height:1.5}.btn{width:100%;border:0;border-radius:10px;padding:12px;background:var(--blue);color:white;font-weight:700;font-size:14px;cursor:pointer;margin-top:17px}.btn:hover{background:#1d4ed8}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:26px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.summary{position:static}.intro h1{font-size:25px}}
+@media(max-width:480px){.grid,.checks,.finance{grid-template-columns:1fr}header{padding:18px 20px}.tag{display:none}.panel{padding:18px}.summary-head{margin:-18px -18px 18px;padding:20px}}
+</style>
+</head>
+<body>
+<header><div class="brand">Drive<span>Quote</span></div><div class="tag">VEHICLE PRICE ESTIMATOR · DEMO</div></header>
+<main>
+  <div class="intro"><h1>Build your vehicle estimate</h1><p>Choose a vehicle and options to see an estimated out-the-door price and monthly payment.</p></div>
+  <div class="layout">
+    <section class="panel">
+      <div class="section">
+        <h2>1. Choose your vehicle</h2>
+        <div class="grid">
+          <div class="field"><label for="make">Make</label><select id="make"></select></div>
+          <div class="field"><label for="model">Model</label><select id="model"></select></div>
+          <div class="field"><label for="year">Model year</label><select id="year"></select></div>
+          <div class="field"><label for="trim">Trim</label><select id="trim"></select></div>
+        </div>
+      </div>
+      <div class="section">
+        <h2>2. Add premium features</h2>
+        <div class="checks" id="features">
+          <label class="check"><input type="checkbox" value="1200"><span><strong>Panoramic sunroof</strong><small>+$1,200</small></span></label>
+          <label class="check"><input type="checkbox" value="900"><span><strong>Premium sound system</strong><small>+$900</small></span></label>
+          <label class="check"><input type="checkbox" value="1500"><span><strong>Advanced driver assistance</strong><small>+$1,500</small></span></label>
+          <label class="check"><input type="checkbox" value="750"><span><strong>Heated & ventilated seats</strong><small>+$750</small></span></label>
+          <label class="check"><input type="checkbox" value="1100"><span><strong>Navigation package</strong><small>+$1,100</small></span></label>
+          <label class="check"><input type="checkbox" value="650"><span><strong>Upgraded wheel package</strong><small>+$650</small></span></label>
+        </div>
+      </div>
+      <div class="section">
+        <h2>3. Protection & insurance</h2>
+        <div class="grid">
+          <div class="field"><label for="insurance">Insurance estimate</label><select id="insurance">
+            <option value="0">No insurance estimate</option><option value="125">Basic coverage — $125/mo</option><option value="175" selected>Standard coverage — $175/mo</option><option value="230">Premium coverage — $230/mo</option>
+          </select><span class="hint">Illustrative monthly insurance cost.</span></div>
+          <div class="field"><label for="paint">Paint protection</label><select id="paint">
+            <option value="0">No paint protection — $0</option><option value="499">Essential sealant — $499</option><option value="899" selected>Premium ceramic — $899</option><option value="1299">Ceramic + film package — $1,299</option>
+          </select></div>
+        </div>
+      </div>
+      <div class="section">
+        <h2>4. Payment preferences</h2>
+        <div class="grid">
+          <div class="field"><label for="down">Down payment ($)</label><input id="down" type="number" min="0" value="5000"></div>
+          <div class="field"><label for="term">Loan term</label><select id="term"><option value="36">36 months</option><option value="48">48 months</option><option value="60" selected>60 months</option><option value="72">72 months</option><option value="84">84 months</option></select></div>
+          <div class="field"><label for="apr">Estimated APR (%)</label><input id="apr" type="number" min="0" max="30" step=".1" value="6.9"></div>
+          <div class="field"><label for="tax">Sales tax (%)</label><input id="tax" type="number" min="0" max="20" step=".01" value="8.75"></div>
+        </div>
+      </div>
+    </section>
+    <aside class="panel summary">
+      <div class="summary-head"><div class="total-label">Estimated vehicle total</div><div class="total" id="grandTotal">$0</div><p id="vehicleName">2025 Toyota Camry LE</p></div>
+      <div class="monthly"><div class="total-label" style="color:#536985">Estimated monthly payment</div><div class="amount" id="monthly">$0/mo</div><small id="termLabel">60-month loan · excludes insurance</small></div>
+      <div class="line"><span>Vehicle base price</span><strong id="base">$0</strong></div>
+      <div class="line"><span>Premium features</span><strong id="featureTotal">$0</strong></div>
+      <div class="line"><span>Paint protection</span><strong id="paintTotal">$0</strong></div>
+      <div class="line"><span>Estimated sales tax</span><strong id="taxTotal">$0</strong></div>
+      <div class="line"><span>Documentation & registration</span><strong id="fees">$499</strong></div>
+      <div class="line total-line"><span>Estimated out-the-door</span><strong id="outDoor">$0</strong></div>
+      <div class="line"><span>Down payment</span><strong id="downShown">−$5,000</strong></div>
+      <div class="line"><span>Amount financed</span><strong id="financed">$0</strong></div>
+      <div class="subhead">Monthly ownership estimate</div>
+      <div class="line"><span>Loan payment</span><strong id="loanMonthly">$0</strong></div>
+      <div class="line"><span>Insurance estimate</span><strong id="insuranceMonthly">$175</strong></div>
+      <div class="line total-line"><span>Loan + insurance</span><strong id="ownership">$0</strong></div>
+      <button class="btn" onclick="window.print()">Print estimate</button>
+      <p class="note">Demo only. Vehicle prices, options, fees, tax, insurance, and APR are fictional estimates for prototype purposes. Actual pricing, insurance premiums, taxes, financing approval, and lender terms will vary. Monthly loan estimate excludes insurance; the ownership estimate adds the selected insurance estimate.</p>
+    </aside>
+  </div>
+</main>
+<footer>DriveQuote prototype · Sample inventory and pricing for demonstration only</footer>
+<script>
+const inventory = {
+ Toyota:{Camry:{base:27995,trims:{LE:0,SE:1800,XSE:5200},years:{2023:-1800,2024:-900,2025:0,2026:1100}},RAV4:{base:30995,trims:{LE:0,XLE:2200,Limited:6800},years:{2023:-2000,2024:-1000,2025:0,2026:1200}},Corolla:{base:22995,trims:{LE:0,SE:1600,XSE:3900},years:{2023:-1500,2024:-700,2025:0,2026:800}}},
+ Honda:{Civic:{base:24995,trims:{LX:0,Sport:1800,Touring:5100},years:{2023:-1600,2024:-800,2025:0,2026:900}},CRV:{base:31995,trims:{LX:0,EX:2600, EXL:4900},years:{2023:-1900,2024:-950,2025:0,2026:1000}},Accord:{base:28995,trims:{LX:0,SE:2100,Touring:6200},years:{2023:-1700,2024:-850,2025:0,2026:1000}}},
+ Ford:{Escape:{base:28995,trims:{Active:0,STLine:2400,Platinum:6100},years:{2023:-1800,2024:-900,2025:0,2026:900}},F150:{base:38995,trims:{XL:0,XLT:5200,Lariat:13500},years:{2023:-2500,2024:-1200,2025:0,2026:1500}},Mustang:{base:33995,trims:{EcoBoost:0,GT:12500,Premium:6500},years:{2023:-2200,2024:-1100,2025:0,2026:1300}}},
+ Chevrolet:{Equinox:{base:27995,trims:{LS:0,LT:2300,RS:4900},years:{2023:-1700,2024:-850,2025:0,2026:900}},Malibu:{base:24995,trims:{LS:0,RS:2800,Premier:5100},years:{2023:-1500,2024:-750,2025:0,2026:800}},Silverado:{base:36995,trims:{WT:0,LT:5500,RST:9800},years:{2023:-2400,2024:-1200,2025:0,2026:1400}}},
+ Nissan:{Altima:{base:25995,trims:{S:0,SV:2200,SR:3900},years:{2023:-1600,2024:-800,2025:0,2026:850}},Rogue:{base:29995,trims:{S:0,SV:2500,Platinum:6100},years:{2023:-1800,2024:-900,2025:0,2026:1000}}}
+};
+const $=id=>document.getElementById(id), money=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+function fill(select,items){select.innerHTML=items.map(x=>`<option value="${x}">${x}</option>`).join('')}
+function updateModels(){const make=$('make').value;fill($('model'),Object.keys(inventory[make]));updateTrims()}
+function updateTrims(){const m=inventory[$('make').value][$('model').value];fill($('trim'),Object.keys(m.trims));fill($('year'),Object.keys(m.years));calculate()}
+function calculate(){
+ const make=$('make').value,model=$('model').value,car=inventory[make][model],year=+$('year').value,trim=$('trim').value;
+ const base=car.base+car.years[year]+car.trims[trim],features=[...document.querySelectorAll('#features input:checked')].reduce((s,x)=>s+ +x.value,0),paint=+$('paint').value,fees=499;
+ const taxable=base+features+paint,tax=taxable*(Math.max(0,+$('tax').value||0)/100),out=taxable+tax+fees;
+ const down=Math.max(0,+$('down').value||0),financed=Math.max(0,out-down),apr=Math.max(0,+$('apr').value||0)/1200,months=+$('term').value;
+ const payment=apr===0?financed/months:financed*apr/(1-Math.pow(1+apr,-months));
+ const insurance=+$('insurance').value,fmt=n=>money(n);
+ $('grandTotal').textContent=fmt(out);$('vehicleName').textContent=`${year} ${make} ${model} ${trim}`;
+ $('base').textContent=fmt(base);$('featureTotal').textContent=fmt(features);$('paintTotal').textContent=fmt(paint);$('taxTotal').textContent=fmt(tax);$('fees').textContent=fmt(fees);$('outDoor').textContent=fmt(out);
+ $('downShown').textContent='−'+fmt(down);$('financed').textContent=fmt(financed);$('monthly').textContent=fmt(payment)+'/mo';$('loanMonthly').textContent=fmt(payment);$('insuranceMonthly').textContent=fmt(insurance);$('ownership').textContent=fmt(payment+insurance);$('termLabel').textContent=`${months}-month loan · excludes insurance`;
+}
+fill($('make'),Object.keys(inventory));$('make').addEventListener('change',updateModels);$('model').addEventListener('change',updateTrims);
+['year','trim','paint','insurance','down','term','apr','tax'].forEach(id=>$(id).addEventListener('change',calculate));
+document.querySelectorAll('#features input').forEach(x=>x.addEventListener('change',calculate));
+updateModels();
+</script>
+</body></html>
